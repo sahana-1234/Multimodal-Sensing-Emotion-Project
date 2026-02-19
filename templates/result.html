@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emotion Detection Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
+</head>
+<body>
+
+<div class="result-layout">
+
+    <!-- TOP ROW : FACE + VOICE -->
+    <div class="top-row">
+
+        <!-- FACE EMOTION CARD -->
+        <div class="card emotion-card">
+            <div class="card-header">
+                <div class="icon-circle">
+                    <span class="icon-user">👤</span>
+                </div>
+                <h2>FACE EMOTION</h2>
+            </div>
+            <div class="card-body">
+                <p class="emotion-label">{{ face_emotion | capitalize }}</p>
+                <div class="subline"></div>
+            </div>
+        </div>
+
+        <!-- VOICE EMOTION CARD -->
+        <div class="card emotion-card">
+            <div class="card-header">
+                <div class="icon-circle">
+                    <span class="icon-mic">🎤</span>
+                </div>
+                <h2>VOICE EMOTION</h2>
+            </div>
+            <div class="card-body">
+                <p class="emotion-label">{{ voice_emotion | lower }}</p>
+                <div class="subline"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM ROW : FINAL EMOTION -->
+    <div class="bottom-row">
+
+        <div class="card final-card">
+            <div class="card-header">
+                <div class="icon-circle small">
+                    <span>😊</span>
+                </div>
+                <h2>FINAL FUSED EMOTION</h2>
+            </div>
+            <div class="card-body final-body">
+                <p class="final-label">{{ final_emotion | lower }}</p>
+                <div class="final-bar">
+                    <div class="final-bar-fill"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- DETECT AGAIN BUTTON -->
+<div class="bottom-actions">
+    <form action="{{ url_for('dashboard') }}" method="GET">
+        <button class="detect-again-btn" type="submit">DETECT AGAIN</button>
+    </form>
+</div>
+
+</body>
+</html>

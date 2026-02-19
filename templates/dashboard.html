@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Emotion Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+    
+    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+
+   
+    <div class="content-area">
+        <h1>Welcome, {{ username }}!</h1>
+        <p>Start detecting your emotion below.</p>
+
+        <button id="startBtn" class="start-btn">Start Emotion Detection</button>
+    </div>
+
+    
+    <div class="camera-box" id="cameraBox" style="display:none;">
+        <img id="cameraImg" src="" alt="Camera Feed">
+    </div>
+
+    
+    <div class="popup" id="voicePopup" style="display:none;">
+        <div class="popup-content">
+            <h2>Do you want to say anything?</h2>
+            <p>Your voice will be analyzed to improve emotion accuracy.</p>
+
+            <div class="popup-buttons">
+                <button id="yesVoice" class="yes-btn">YES</button>
+                <button id="noVoice" class="no-btn">NO</button>
+            </div>
+        </div>
+    </div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const startBtn = document.getElementById("startBtn");
+    const cameraBox = document.getElementById("cameraBox");
+    const cameraImg = document.getElementById("cameraImg");
+
+    const popup = document.getElementById("voicePopup");
+    const yesBtn = document.getElementById("yesVoice");
+    const noBtn = document.getElementById("noVoice");
+
+    // ----------------------------------------------------
+    // WAIT FOR A REAL FRAME (SUPER IMPORTANT FIX!!)
+    // ----------------------------------------------------
+    async function waitForFrame() {
+        return new Promise(resolve => {
+            const check = setInterval(() => {
+                if (cameraImg.complete && cameraImg.naturalHeight > 0) {
+                    clearInterval(check);
+                    resolve();
+                }
+            }, 120);  // check every 120ms
+        });
+    }
+
+    // ----------------------------------------------------
+    // START FACE DETECTION
+    // ----------------------------------------------------
+    startBtn.addEventListener("click", async () => {
+
+        // Show preview
+        cameraBox.style.display = "block";
+        cameraImg.src = "/video_feed";
+
+        console.log("Waiting for camera frames...");
+        await waitForFrame();  
+
+        console.log("Calling /start_face ...");
+        const res = await fetch("/start_face", { method: "POST" });
+        const data = await res.json();
+
+        console.log("start_face response:", data);
+
+        if (data.status === "FACE_DONE") {
+
+            // Hide preview
+            cameraImg.src = "";
+            cameraBox.style.display = "none";
+
+            // Show popup
+            popup.style.display = "flex";
+        }
+        else if (data.status === "NO_FRAME") {
+            alert("Camera not ready. Please wait for preview to load.");
+        }
+    });
+
+    
+    yesBtn.addEventListener("click", async () => {
+        popup.style.display = "none";
+        await fetch("/start_voice", { method: "POST" });
+        window.location.href = "/final_result";
+    });
+
+    // NO → Neutral voice
+    noBtn.addEventListener("click", async () => {
+        popup.style.display = "none";
+        await fetch("/set_neutral_voice", { method: "POST" });
+        window.location.href = "/final_result";
+    });
+
+});
+</script>
+
+</body>
+</html>

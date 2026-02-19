@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Emotion Music System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            height: 100vh;
+            width: 100vw;
+            font-family: "Poppins", sans-serif;
+
+            background: url('{{ url_for("static", filename="images/login_background.png") }}')
+                        no-repeat center center fixed;
+            background-size: cover;
+
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+
+            padding-left: 120px;
+        }
+
+        /* LOGIN CARD */
+        .login-card {
+            width: 380px;
+            padding: 35px;
+
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(8px);
+
+            border-radius: 18px;
+            color: white;
+
+            transition: 0.4s ease-in-out;
+
+            position: relative;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        /* BLUE GLASS GLOW ON HOVER */
+        .login-card:hover {
+            box-shadow: 0 0 30px rgba(0, 180, 255, 0.75), 
+                        0 0 60px rgba(0, 120, 255, 0.5);
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: #dcdcdc;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* INPUT BOXES */
+        input {
+            width: 85%;
+            height: 25px;
+
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 8px;
+            border: none;
+            outline: none;
+
+            padding: 8px 12px;
+            font-size: 14px;
+
+            margin-bottom: 14px;
+        }
+
+        /* LOGIN BUTTON */
+        .login-btn {
+            width: 50%;  /* 👈 Button centered */
+            height: 36px;
+
+            margin: 0 auto; /* 👈 Centers the button */
+            display: block;
+
+            border-radius: 20px;
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            border: none;
+
+            font-weight: 600;
+            font-size: 15px;
+            color: white;
+
+            cursor: pointer;
+            transition: 0.25s ease-in-out;
+        }
+
+        /* BUTTON HOVER ANIMATION */
+        .login-btn:hover {
+            transform: scale(1.09);
+            box-shadow: 0 0 18px rgba(0, 145, 255, 0.9);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="title">Emotion Music System</div>
+        <div class="subtitle">Sign in to continue</div>
+
+        <form method="POST" action="/login">
+            <input type="text" name="username" placeholder="Username" required>
+
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit" class="login-btn">LOGIN</button>
+        </form>
+
+    </div>
+
+</body>
+</html>

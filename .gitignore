@@ -1,0 +1,9 @@
+venv/
+models/
+__pycache__/
+.vscode/
+*.pyc
+*.h5
+*.pt
+*.pkl
+*.exe

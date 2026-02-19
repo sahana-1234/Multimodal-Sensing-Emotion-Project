@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emotion Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .banner-container {
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .banner-container img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0px 0px 20px rgba(255,255,255,0.25);
+        }
+
+        .start-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 20px;
+            background: linear-gradient(45deg, #ff7b7b, #ffcc33);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            color: black;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0px 0px 15px rgba(255,255,255,0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="banner-container">
+        <img src="{{ url_for('static', filename='images/emotion_handler.png') }}" alt="Emotion Analysis Banner">
+    </div>
+
+    <button class="start-btn" onclick="window.location.href='/login'">
+        Start Emotion Session
+    </button>
+
+</body>
+</html>
